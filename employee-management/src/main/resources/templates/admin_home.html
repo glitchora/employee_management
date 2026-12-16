@@ -1,0 +1,4 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Admin Dashboard</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body><div th:replace="~{fragments :: adminMenu}"></div><main class="content"><h1>Admin Dashboard</h1><div class="cards"><div class="card"><h2 th:text="${employeeCount}">0</h2>Employees</div><div class="card"><h2 th:text="${departmentCount}">0</h2>Departments</div><div class="card"><h2 th:text="${pendingCount}">0</h2>Pending Leaves</div></div><p>Use the menu above to manage company records.</p></main></body></html>

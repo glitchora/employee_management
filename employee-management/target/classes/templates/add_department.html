@@ -1,0 +1,4 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Department Form</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body><div th:replace="~{fragments :: adminMenu}"></div><main class="content"><h1 th:text="${department.departmentId == null ? 'Add Department' : 'Edit Department'}"></h1><form method="post" th:action="@{/save-department}" th:object="${department}"><input type="hidden" th:field="*{departmentId}"><label>Department Name</label><input th:field="*{departmentName}" required><label>Location</label><input th:field="*{location}"><button>Save</button> <a th:href="@{/departments}">Cancel</a></form></main></body></html>

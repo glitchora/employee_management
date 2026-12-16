@@ -1,0 +1,6 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<nav th:fragment="adminMenu"><a class="brand" th:href="@{/admin-home}">Employee Management</a><a th:href="@{/admin-home}">Dashboard</a><a th:href="@{/departments}">Departments</a><a th:href="@{/employees}">Employees</a><a th:href="@{/leaves}">Leave Requests</a><a th:href="@{/admin-logout}">Logout</a></nav>
+<nav th:fragment="employeeMenu"><a class="brand" th:href="@{/employee-home}">Employee Portal</a><a th:href="@{/employee-home}">My Profile</a><a th:href="@{/apply-leave}">Apply Leave</a><a th:href="@{/my-leaves}">My Leaves</a><a th:href="@{/employee-logout}">Logout</a></nav>
+</body></html>

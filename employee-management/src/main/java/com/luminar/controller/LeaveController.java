@@ -1,0 +1,11 @@
+package com.luminar.controller;
+import java.time.LocalDate; import jakarta.servlet.http.HttpSession; import org.springframework.beans.factory.annotation.Autowired; import org.springframework.stereotype.Controller; import org.springframework.web.bind.annotation.*; import org.springframework.web.servlet.ModelAndView;
+import com.luminar.entity.*; import com.luminar.service.*;
+@Controller public class LeaveController {
+ @Autowired private LeaveService service; @Autowired private EmployeeService employees;
+ @GetMapping("/apply-leave") public ModelAndView apply(HttpSession s){if(s.getAttribute("employee")==null)return new ModelAndView("redirect:/employee-login");ModelAndView m=new ModelAndView("apply_leave");m.addObject("leave",new LeaveRequest());return m;}
+ @PostMapping("/save-leave") public String save(@ModelAttribute LeaveRequest leave,HttpSession s){if(s.getAttribute("employee")==null)return "redirect:/employee-login";Employee old=(Employee)s.getAttribute("employee");if(leave.getFromDate()==null||leave.getToDate()==null||leave.getToDate().isBefore(leave.getFromDate()))return "redirect:/apply-leave?error";leave.setEmployee(employees.getEmployeeById(old.getEmployeeId()));leave.setStatus("Pending");leave.setAppliedDate(LocalDate.now());service.saveLeave(leave);return "redirect:/my-leaves";}
+ @GetMapping("/my-leaves") public ModelAndView mine(HttpSession s){if(s.getAttribute("employee")==null)return new ModelAndView("redirect:/employee-login");Employee old=(Employee)s.getAttribute("employee");ModelAndView m=new ModelAndView("my_leaves");m.addObject("leaves",service.getEmployeeLeaves(employees.getEmployeeById(old.getEmployeeId())));return m;}
+ @GetMapping("/leaves") public ModelAndView all(HttpSession s){if(s.getAttribute("admin")==null)return new ModelAndView("redirect:/admin");ModelAndView m=new ModelAndView("leaves");m.addObject("leaves",service.getAllLeaves());return m;}
+ @GetMapping("/leave-status/{id}/{status}") public String status(@PathVariable Integer id,@PathVariable String status,HttpSession s){if(s.getAttribute("admin")==null)return "redirect:/admin";LeaveRequest l=service.getLeaveById(id);if(l!=null&&(status.equals("Approved")||status.equals("Rejected"))){l.setStatus(status);service.saveLeave(l);}return "redirect:/leaves";}
+}

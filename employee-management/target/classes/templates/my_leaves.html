@@ -1,0 +1,4 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>My Leaves</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body><div th:replace="~{fragments :: employeeMenu}"></div><main class="content"><h1>My Leave Requests</h1><table><tr><th>Type</th><th>From</th><th>To</th><th>Days</th><th>Reason</th><th>Applied</th><th>Status</th></tr><tr th:each="l:${leaves}"><td th:text="${l.leaveType}"></td><td th:text="${l.fromDate}"></td><td th:text="${l.toDate}"></td><td th:text="${l.days}"></td><td th:text="${l.reason}"></td><td th:text="${l.appliedDate}"></td><td th:text="${l.status}"></td></tr><tr th:if="${#lists.isEmpty(leaves)}"><td colspan="7">No leave requests yet.</td></tr></table></main></body></html>

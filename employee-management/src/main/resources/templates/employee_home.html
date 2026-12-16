@@ -1,0 +1,4 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>My Profile</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body><div th:replace="~{fragments :: employeeMenu}"></div><main class="content"><h1>My Profile</h1><p><b>Name:</b> <span th:text="${employee.name}"></span></p><p><b>Email:</b> <span th:text="${employee.email}"></span></p><p><b>Phone:</b> <span th:text="${employee.phone}"></span></p><p><b>Designation:</b> <span th:text="${employee.designation}"></span></p><p><b>Department:</b> <span th:text="${employee.department.departmentName}"></span></p></main></body></html>
